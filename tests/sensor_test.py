@@ -7,7 +7,7 @@ the platform that carries most of the entities. These cover each guard and the
 two kinds of accepted reading, numeric and enum.
 
 The incidental debug lines are deliberately not pinned here, so that aligning
-the log messages across the five platforms stays a one-file change per platform
+the log messages across the six platforms stays a one-file change per platform
 rather than a test change as well.
 
 complex is not in the accepted-type list, and test_complex_value_is_rejected

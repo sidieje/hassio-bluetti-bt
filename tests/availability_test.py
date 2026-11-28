@@ -1,4 +1,4 @@
-﻿"""Tests for the availability debounce the five platforms share.
+﻿"""Tests for the availability debounce the six platforms share.
 
 Every entity in this integration overrides Home Assistant's own
 CoordinatorEntity.available, so the debounce over the coordinator's failed
@@ -15,6 +15,7 @@ import logging
 import unittest
 
 from custom_components.bluetti_bt.binary_sensor import BluettiBinarySensor
+from custom_components.bluetti_bt.button import BluettiButton
 from custom_components.bluetti_bt.const import UNAVAILABLE_AFTER_FAILED_CYCLES
 from custom_components.bluetti_bt.number import BluettiNumber
 from custom_components.bluetti_bt.select import BluettiSelect
@@ -27,6 +28,7 @@ PLATFORMS = [
     ("select", BluettiSelect),
     ("switch", BluettiSwitch),
     ("number", BluettiNumber),
+    ("button", BluettiButton),
 ]
 
 

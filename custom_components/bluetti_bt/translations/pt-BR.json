@@ -208,6 +208,9 @@
       "ctrl_time_control_on": { "name": "UPS Controle por horário" },
       "dc_output_on": { "name": "Saída CC" },
       "power_lifting_on": { "name": "Power Lifting" }
+    },
+    "button": {
+      "ctrl_power_off": { "name": "Desligar" }
     }
   }
 }

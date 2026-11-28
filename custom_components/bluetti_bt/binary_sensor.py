@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
 )
 from bluetti_bt_lib import FieldName
-from bluetti_bt_lib.fields import SwitchField
+from bluetti_bt_lib.fields import OneWaySwitchField, SwitchField
 
 from .types import FullDeviceConfig, get_category
 from . import device_info as dev_info, get_unique_id
@@ -57,7 +57,15 @@ async def async_setup_entry(
     bool_fields = bluetti_device.get_bool_fields()
 
     if config.use_encryption:
-        bool_fields = bool_fields + bluetti_device.get_switch_fields()
+        # Every switch also gets a read-only mirror here, but a one-way switch
+        # has nothing to mirror: it parses as off whatever the register holds,
+        # so the mirror would be a permanently-off twin of the Shutdown button
+        # that claims the same unique_id and gets dropped by the registry.
+        bool_fields = bool_fields + [
+            field
+            for field in bluetti_device.get_switch_fields()
+            if not isinstance(field, OneWaySwitchField)
+        ]
 
     for field in bool_fields:
         # On encrypted stations every switch also gets a read-only binary

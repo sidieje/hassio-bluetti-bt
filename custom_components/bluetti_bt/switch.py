@@ -19,7 +19,7 @@ from bluetti_bt_lib import (
     DeviceField,
     FieldName,
 )
-from bluetti_bt_lib.fields import PulseSwitchField
+from bluetti_bt_lib.fields import OneWaySwitchField, PulseSwitchField
 
 from .types import FullDeviceConfig, get_category
 from . import device_info as dev_info, get_unique_id
@@ -64,6 +64,14 @@ async def async_setup_entry(
     switches_to_add = []
     switch_fields = bluetti_device.get_switch_fields()
     for field in switch_fields:
+        # A one-way switch reports off whatever the register holds, because
+        # there is no state behind it, and writing off sends nothing. As a
+        # toggle it would sit permanently off, refuse to be turned off, and
+        # leave the owner looking for the control that shuts the station down.
+        # The button platform builds it as a single press instead.
+        if isinstance(field, OneWaySwitchField):
+            continue
+
         category = get_category(FieldName(field.name))
 
         switches_to_add.append(

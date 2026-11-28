@@ -468,6 +468,11 @@
       "power_lifting_on": {
         "name": "Power Lifting"
       }
+    },
+    "button": {
+      "ctrl_power_off": {
+        "name": "Shutdown"
+      }
     }
   }
 }

@@ -6,7 +6,7 @@ MANUFACTURER = "Bluetti"
 DATA_COORDINATOR = "coordinator"
 
 # How many consecutive failed poll cycles an entity waits before it goes
-# unavailable. There is one value for all five platforms because it used to be
+# unavailable. There is one value for all six platforms because it used to be
 # a literal 5 written down ten times: five initialisers and five comparisons,
 # and four of the initialisers drifted to 5 instead of 0, so only sensors
 # actually debounced while the other platforms went unavailable on the first

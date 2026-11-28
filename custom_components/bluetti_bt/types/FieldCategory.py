@@ -48,6 +48,11 @@ def get_category(field: FieldName, writable: bool = True) -> EntityCategory | No
     deliberately have no category here; everything that tunes how a device
     behaves is CONFIG and lands in the "Configuration" section.
 
+    CTRL_POWER_OFF is uncategorized on both platforms that build it. On the
+    models that can be talked back out of it it is an ordinary toggle, and on
+    the ones that cannot it is the Shutdown button, where filing it under a
+    category would bury a control the owner asked for one press away.
+
     A setting that this particular model cannot write (the eco thresholds are
     writable on the EL portables but read-only on the AC70 and AC180) is only
     informative there, so it is filed under Diagnostic instead.
