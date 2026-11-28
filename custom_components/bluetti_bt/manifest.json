@@ -47,5 +47,5 @@
     "requirements": [
         "git+https://github.com/sidieje/bluetti-bt-lib.git@09bbb0513e2fe29f78a2259c115370f1513b1a96"
     ],
-    "version": "v1.0.14-beta.1"
+    "version": "v1.0.14-beta.2"
 }
