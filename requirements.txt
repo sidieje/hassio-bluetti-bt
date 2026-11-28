@@ -4,14 +4,16 @@
 # re-check the aiousbwatcher/pyserial pins against the new release's
 # homeassistant/package_constraints.txt and component manifests.
 homeassistant==2026.2.3
-# Pinned to a library release tag, not to the ha-deployment branch, and to the
-# same release as the requirement in
-# custom_components/bluetti_bt/manifest.json. The branch moves independently of
-# this repo, so a branch pin lets one integration version build against
-# different library code on different days: CI can go red with no change here,
-# and a fresh install can pick up code nobody has tested. Bump both pins
-# together when the library releases.
-bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@v1.0.13
+# Pinned to the same library commit as the requirement in
+# custom_components/bluetti_bt/manifest.json. Normally this is a release tag,
+# but OneWaySwitchField -- the field type the Shutdown button is built from --
+# has only landed on the library's ha-deployment branch so far, so the pin is a
+# commit on that lineage instead. The downside the tag pin exists to avoid is
+# that the branch keeps moving: this pin names a fixed commit rather than the
+# branch head, so what CI builds cannot change underneath us, but it is still
+# interim and should go back to a release tag as soon as the library cuts one
+# containing the power-off work. Bump both pins together.
+bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@27bd11812d9c6b069f3489ad04fc4e96ce1a7cc0
 
 # Dependencies that Home Assistant loads at runtime instead of declaring in its
 # wheel metadata, so a clean `pip install homeassistant` does not pull them in.

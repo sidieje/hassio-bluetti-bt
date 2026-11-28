@@ -1,12 +1,14 @@
 """Guards that every platform bails out before touching an unparseable entry.
 
 Each platform starts ``async_setup_entry`` by parsing ``entry.data`` and then
-building a per-device logger from ``config.address``. Three of the five read
-``config.address`` *before* checking that the parse succeeded, so a malformed
-entry raised ``AttributeError: 'NoneType' object has no attribute 'address'``
-inside platform setup instead of the intended clean bail-out.
+building a per-device logger from ``config.address``. Three of the five that
+existed when this was written read ``config.address`` *before* checking that
+the parse succeeded, so a malformed entry raised ``AttributeError: 'NoneType'
+object has no attribute 'address'`` inside platform setup instead of the
+intended clean bail-out. The button platform came later and copies the fixed
+shape; it is in the list so the next platform cannot drift back.
 
-These tests drive the real ``async_setup_entry`` of all five platforms with an
+These tests drive the real ``async_setup_entry`` of all six platforms with an
 entry the config parser rejects and a coordinator that passes the
 ``isinstance`` check, so the only thing keeping setup from proceeding is the
 guard. They also pin the two failure reasons apart: an unparseable entry and a
@@ -24,7 +26,7 @@ from unittest.mock import Mock
 from custom_components.bluetti_bt.const import DATA_COORDINATOR, DOMAIN
 from custom_components.bluetti_bt.coordinator import PollingCoordinator
 
-PLATFORMS = ("sensor", "binary_sensor", "select", "switch", "number")
+PLATFORMS = ("sensor", "binary_sensor", "select", "switch", "number", "button")
 
 # A complete, valid entry data dict; each test removes one key to break it.
 VALID_DATA = {
@@ -130,11 +132,11 @@ class TestPlatformSetupGuards(unittest.IsolatedAsyncioTestCase):
                 )
 
     async def test_all_platforms_read_the_guard_before_the_address(self):
-        """The five copies must not drift apart again.
+        """The six copies must not drift apart again.
 
         ``const.py`` documents an earlier case where four of five copies of a
         guard drifted, and this one drifted three ways. Rather than compare the
-        wording of five hand-maintained blocks, pin the invariant itself: the
+        wording of six hand-maintained blocks, pin the invariant itself: the
         ``config is None`` check must come before ``config.address`` is read.
         """
         for platform_name in PLATFORMS:

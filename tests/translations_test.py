@@ -51,7 +51,7 @@ REFERENCE_LANGUAGE = "en"
 LANGUAGES = ("en", "de", "pt-BR")
 
 # The entity platforms, and the translation category each one writes into.
-CATEGORIES = ("sensor", "binary_sensor", "select", "switch", "number")
+CATEGORIES = ("sensor", "binary_sensor", "select", "switch", "number", "button")
 PLATFORMS = {
     category: importlib.import_module(f"custom_components.bluetti_bt.{category}")
     for category in CATEGORIES
@@ -64,16 +64,18 @@ PLATFORMS = {
 ALLOWED_ORPHAN_KEYS: Dict[str, Set[str]] = {category: set() for category in CATEGORIES}
 
 # Models that declare pack registers but leave max_packs at 0, so no pack
-# entity is ever created and their pack fields need no names. The library keeps
-# those registers on purpose rather than deleting them: EP600's are documented
-# in bluetti_bt_lib/devices/ep600.py as untested and waiting on a pack selector
-# register that has never been confirmed on hardware.
+# entity is ever created and their pack fields need no names. None are left.
+# EP600 used to be the one: the library kept its registers rather than
+# deleting them -- they are documented in bluetti_bt_lib/devices/ep600.py as
+# untested and waiting on a pack selector register that has never been
+# confirmed on hardware -- but it now reports a pack count, so EP600's pack_*
+# entities get created and have to be translated like everyone else's.
 #
-# This is a tripwire, not a permission slip. If a model's max_packs stops being
-# zero, the platforms start creating pack_* entities, the inventory grows, and
-# test_every_generated_entity_is_translated fails until real translations are
-# added. Drop the model from this set in the same change.
-DORMANT_PACK_DEVICE_TYPES = {"EP600"}
+# This is a tripwire, not a permission slip. If a model's max_packs goes back
+# to zero while it still declares registers, the platforms stop creating its
+# pack_* entities and the orphan check starts calling its real translations
+# dead weight. Name the model here in the same change, with the reason.
+DORMANT_PACK_DEVICE_TYPES: Set[str] = set()
 
 # English strings are kept ASCII: the other two languages are full of accents,
 # so accented text showing up here means a value was pasted from one of them.
