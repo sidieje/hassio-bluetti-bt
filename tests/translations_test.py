@@ -65,11 +65,14 @@ ALLOWED_ORPHAN_KEYS: Dict[str, Set[str]] = {category: set() for category in CATE
 
 # Models that declare pack registers but leave max_packs at 0, so no pack
 # entity is ever created and their pack fields need no names. None are left.
-# EP600 used to be the one: the library kept its registers rather than
-# deleting them -- they are documented in bluetti_bt_lib/devices/ep600.py as
-# untested and waiting on a pack selector register that has never been
-# confirmed on hardware -- but it now reports a pack count, so EP600's pack_*
-# entities get created and have to be translated like everyone else's.
+# EP600 used to be the one: the library kept its pack registers rather than
+# deleting them -- documented in bluetti_bt_lib/devices/ep600.py as untested
+# and waiting on a pack selector register that has never been confirmed on
+# hardware -- while holding max_packs at 0. It now comments the register list
+# out along with max_packs, so it declares no pack fields at all and the
+# question does not come up. Users see nothing either way: with max_packs at
+# 0 the platforms never walked the slots, so its pack_* entities never
+# existed.
 #
 # This is a tripwire, not a permission slip. If a model's max_packs goes back
 # to zero while it still declares registers, the platforms stop creating its
