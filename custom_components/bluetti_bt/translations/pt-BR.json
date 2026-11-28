@@ -78,6 +78,9 @@
       "b_alt_c": { "name": "Corrente da bateria do alternador" },
       "b_alt_io_p": { "name": "Potência de I/O da bateria do alternador" },
 
+      "charging_power": { "name": "Potência de carregamento" },
+      "charging_voltage": { "name": "Tensão de carregamento" },
+
       "total_battery_percent": { "name": "Carga da bateria (SOC)" },
 
       "dc_input_current": { "name": "Corrente de entrada CC" },

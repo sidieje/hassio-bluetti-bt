@@ -45,7 +45,7 @@
     "iot_class": "local_polling",
     "issue_tracker": "https://github.com/sidieje/hassio-bluetti-bt/issues",
     "requirements": [
-        "git+https://github.com/sidieje/bluetti-bt-lib.git@27bd11812d9c6b069f3489ad04fc4e96ce1a7cc0"
+        "git+https://github.com/sidieje/bluetti-bt-lib.git@09bbb0513e2fe29f78a2259c115370f1513b1a96"
     ],
     "version": "v1.0.14-beta.1"
 }

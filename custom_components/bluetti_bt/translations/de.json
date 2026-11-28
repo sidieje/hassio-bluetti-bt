@@ -130,6 +130,12 @@
       "b_alt_io_p": {
         "name": "Alternator-Batterie I/O Leistung"
       },
+      "charging_power": {
+        "name": "Ladeleistung"
+      },
+      "charging_voltage": {
+        "name": "Ladespannung"
+      },
       "reverse_charging_top_up_power": {
         "name": "Nachladeleistung bei Rückladung"
       },

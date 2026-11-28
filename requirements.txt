@@ -12,8 +12,8 @@ homeassistant==2026.2.3
 # that the branch keeps moving: this pin names a fixed commit rather than the
 # branch head, so what CI builds cannot change underneath us, but it is still
 # interim and should go back to a release tag as soon as the library cuts one
-# containing the power-off work. Bump both pins together.
-bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@27bd11812d9c6b069f3489ad04fc4e96ce1a7cc0
+# containing the work on that branch. Bump both pins together.
+bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@09bbb0513e2fe29f78a2259c115370f1513b1a96
 
 # Dependencies that Home Assistant loads at runtime instead of declaring in its
 # wheel metadata, so a clean `pip install homeassistant` does not pull them in.

@@ -9,7 +9,10 @@ from bluetti_bt_lib import FieldName
 # station to pass through, not a reading the station reports, so it keeps its
 # power device class but has no state class. Marking it MEASUREMENT would pull
 # a configured setting into long-term statistics and graph it as if it were a
-# live power reading.
+# live power reading. The Charger 2 charging voltage and charging power are the
+# same case: the app writes them and the station only echoes them back, so they
+# are reported so an owner can see the setting outside the app, not tracked as
+# measurements of what the unit is doing.
 FIELD_STATE_CLASS: Dict[FieldName, SensorStateClass] = {
     FieldName.AC_INPUT_CURRENT: SensorStateClass.MEASUREMENT,
     FieldName.AC_INPUT_FREQUENCY: SensorStateClass.MEASUREMENT,
