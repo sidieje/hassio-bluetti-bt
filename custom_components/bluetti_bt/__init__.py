@@ -1,4 +1,4 @@
-"""Bluetti Bluetooth Integration"""
+"""Bluetti Bluetooth integration."""
 
 from __future__ import annotations
 import asyncio
@@ -64,14 +64,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     logger.debug("Init Bluetti BT Integration")
 
-    # Create data structure
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN].setdefault(entry.entry_id, {})
 
-    # Create lock
     lock = asyncio.Lock()
 
-    # Create coordinator for polling
     logger.debug("Creating coordinator")
     coordinator = PollingCoordinator(hass, config, lock, entry)
 
@@ -121,9 +118,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # once UNAVAILABLE_AFTER_FAILED_CYCLES cycles have failed. Letting the
     # ConfigEntryNotReady out instead hands the retry to Home Assistant, whose
     # backoff tops out at 80s and which then waits behind another connection
-    # attempt, so a station powered back on took minutes to reappear. A
-    # ConfigEntryError still propagates: an unsupported device type is never
-    # going to fix itself, so retrying it forever would be the wrong remedy.
+    # attempt, so a station powered back on took minutes to reappear.
     try:
         await coordinator.async_config_entry_first_refresh()
     except ConfigEntryNotReady:
@@ -138,7 +133,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
 
     logger.debug("Creating entities")
-    # Setup platforms
     try:
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     except Exception:  # pylint: disable=broad-except
@@ -203,7 +197,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 def device_info(entry: ConfigEntry):
-    """Device info."""
+    """DeviceInfo for the entry, or None when its data cannot be parsed."""
     config = FullDeviceConfig.from_dict(entry.data)
 
     if config is None:
@@ -218,7 +212,10 @@ def device_info(entry: ConfigEntry):
 
 
 def get_unique_id(name: str, sensor_type: str | None = None):
-    """Generate an unique id."""
+    """Stable id from a name: non-alphanumerics collapse to "_", lowercased.
+
+    Optionally prefixed with "sensor_type.".
+    """
     res = re.sub("[^A-Za-z0-9]+", "_", name).lower()
     if sensor_type is not None:
         return f"{sensor_type}.{res}"

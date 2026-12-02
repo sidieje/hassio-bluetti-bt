@@ -24,8 +24,8 @@ def debounced_available(
     cycles after a refresh fails, so an entity counting its own notifications
     would stop counting at the first one.
 
-    attr_available carries the reasons an entity has of its own, such as an
-    empty pack slot or a field the device does not report.
+    attr_available carries an entity's own reasons, such as an empty pack slot
+    or a field the device does not report.
     """
     return (
         attr_available
@@ -63,19 +63,20 @@ def build_bluetti_device(dev_type: Any, name: Any) -> BluettiDevice | None:
 
 
 def mac_loggable(mac: str) -> str:
-    """Remove parts of the mac address for logging."""
+    """Mask all but the last octet of the mac address."""
     splitted = mac.split(":")
     return "XX:XX:XX:XX:XX:" + splitted[-1]
 
 
 def unique_id_logable(unique_id: str) -> str:
-    """Remove parts of the unique id for logging.
+    """Mask the unique id for logging.
 
-    The id is the device name, which is the type and serial run together, and
-    the field it belongs to, separated by the first underscore. The serial is
-    therefore in the first part, and only the field name is worth keeping.
-    partition() rather than split() so that an id without a separator masks
-    rather than raises, since this runs on the paths that log a problem.
+    Keeps the first six characters before the first underscore, replaces the
+    rest of that part with Xs, and leaves the text after the underscore alone.
+    get_unique_id turns spaces into underscores, so that underscore is not the
+    device/field boundary and a serial usually lands on the unmasked side.
+    partition() keeps an id with no separator masking instead of failing to
+    unpack.
     """
     device_part, _, field = unique_id.partition("_")
 
