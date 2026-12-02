@@ -29,8 +29,8 @@ _LOGGER = logging.getLogger(__name__)
 # Models whose bluetooth encryption requirement is known. Their advertised name
 # carries both the type and the serial number, so they can be added without
 # opening a connection to probe them. Anything else keeps the connection based
-# recognition, which checks both the encrypted and the unencrypted channel
-# before it decides. The AC500 is left out because later revisions encrypt.
+# recognition, which tries the encrypted channel first and falls back to the
+# plain one. The AC500 is left out because later revisions encrypt.
 KNOWN_DEVICE_TYPES: dict[str, bool] = {
     "AC200M": False,
     "AC300": False,
@@ -166,7 +166,6 @@ class BluettiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # out of the advertisement when nothing recognised the station
         self._discovery_info = discovery_info
 
-        # Get device type
         identified = identify_from_bt_name(discovery_info.name)
         self._encryption_assumed = identified is not None
 
@@ -233,8 +232,7 @@ class BluettiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # The advertised name is still the best source of the serial number, so
         # it is read here rather than thrown away
         discovery_info.name = manual_device_name(dev_type, discovery_info.name)
-        # The channel is what the user answered, not what a probe found, which
-        # is exactly what the flag records
+        # A manual pick is unprobed by definition, so the channel is assumed
         self._encryption_assumed = True
         self.context["title_placeholders"] = {"name": discovery_info.name}
 
@@ -251,7 +249,6 @@ class BluettiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Handle user input."""
 
-        # Handle click on "OK" button
         if user_input is not None:
             discovery_info = self._discovery_info
             address = discovery_info.address
@@ -305,7 +302,7 @@ class BluettiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 class OptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle a option flow."""
+    """Handle the options flow."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

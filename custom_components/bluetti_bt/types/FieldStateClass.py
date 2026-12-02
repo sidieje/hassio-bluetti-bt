@@ -3,16 +3,14 @@ from homeassistant.components.sensor import SensorStateClass
 from bluetti_bt_lib import FieldName
 
 
-# Every field the station measures is listed here as MEASUREMENT, and every
-# field in FIELD_DEVICE_CLASS appears here too, with one deliberate exception:
-# REVERSE_CHARGING_TOP_UP_POWER is a threshold the user sets in watts for the
-# station to pass through, not a reading the station reports, so it keeps its
-# power device class but has no state class. Marking it MEASUREMENT would pull
-# a configured setting into long-term statistics and graph it as if it were a
-# live power reading. The Charger 2 charging voltage and charging power are the
-# same case: the app writes them and the station only echoes them back, so they
-# are reported so an owner can see the setting outside the app, not tracked as
-# measurements of what the unit is doing.
+# Measured fields are MEASUREMENT; POWER_GENERATION is a counter and gets
+# TOTAL_INCREASING. Three fields in FIELD_DEVICE_CLASS deliberately have no
+# state class: REVERSE_CHARGING_TOP_UP_POWER is a threshold the user sets in
+# watts for the station to pass through, and the Charger 2 charging voltage and
+# charging power are settings the app writes that the station only echoes back.
+# All three are reported so an owner can see a setting outside the app; a state
+# class would pull configured settings into long-term statistics and graph them
+# as live readings.
 FIELD_STATE_CLASS: Dict[FieldName, SensorStateClass] = {
     FieldName.AC_INPUT_CURRENT: SensorStateClass.MEASUREMENT,
     FieldName.AC_INPUT_FREQUENCY: SensorStateClass.MEASUREMENT,
