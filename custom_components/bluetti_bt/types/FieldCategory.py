@@ -55,7 +55,9 @@ def get_category(field: FieldName, writable: bool = True) -> EntityCategory | No
 
     A setting that this particular model cannot write (the eco thresholds are
     writable on the EL portables but read-only on the AC70 and AC180) is only
-    informative there, so it is filed under Diagnostic instead.
+    informative there, so it is filed under Diagnostic instead. Only the sensor
+    platform passes writable; the switch, number and select platforms use the
+    default.
     """
     if field in DIAGNOSTICS:
         return EntityCategory.DIAGNOSTIC
