@@ -20,8 +20,9 @@ class InitialDeviceConfig:
         self.name = name
         self.dev_type = dev_type
         self.use_encryption = use_encryption
-        # Set when the channel came from a table rather than from probing the
-        # device, so the options flow can offer to correct it
+        # How the channel was decided: a name table or a manual pick rather
+        # than a probe. Provenance only -- nothing reads it, the options flow
+        # offers the toggle to every entry.
         self.encryption_assumed = encryption_assumed
 
     @staticmethod

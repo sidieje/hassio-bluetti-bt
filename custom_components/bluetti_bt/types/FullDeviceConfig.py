@@ -20,9 +20,10 @@ default in InitialDeviceConfig or OptionalDeviceConfig, which is what makes
 the schema extendable without a migration.
 
 Versioning: the integration deliberately declares no VERSION and no
-async_migrate_entry. ConfigFlow inherits VERSION = 1 from Home Assistant's
-BaseFlowHandler, so entries are already stored at version 1 and
-ConfigEntry.async_migrate() returns early without looking for a hook.
+async_migrate_entry. ConfigFlow inherits VERSION = 1, and MINOR_VERSION = 1,
+from Home Assistant's data_entry_flow.FlowHandler, so entries are already
+stored at the current version and ConfigEntry.async_migrate() returns at its
+version check before looking for a hook.
 use_encryption, encryption_assumed and pack_poll_interval were all added
 this way. Set VERSION on the ConfigFlow class and add async_migrate_entry
 only for a change that genuinely cannot be defaulted.
