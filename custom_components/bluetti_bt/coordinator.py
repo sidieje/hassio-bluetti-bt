@@ -118,7 +118,6 @@ class PollingCoordinator(DataUpdateCoordinator):
         lock: asyncio.Lock,
         config_entry: ConfigEntry,
     ):
-        """Initialize coordinator."""
         super().__init__(
             hass,
             logging.getLogger(
@@ -311,12 +310,7 @@ class PollingCoordinator(DataUpdateCoordinator):
         return self.client
 
     def _connect_attempts(self) -> int:
-        """How many connection attempts bleak is allowed this time.
-
-        The refresh that runs while the entry is being set up is the one
-        Home Assistant's bootstrap waits behind, so it gets the reduced count;
-        every later poll uses what the user configured.
-        """
+        """How many connection attempts bleak is allowed this time."""
         if self._setup_refresh:
             return min(self.config.max_retries, FIRST_REFRESH_MAX_ATTEMPTS)
 
@@ -473,8 +467,11 @@ class PollingCoordinator(DataUpdateCoordinator):
         client, self.client = self.client, None
         self.disconnected = False
 
-        # The reader owns the notifier, so it goes first and takes the shared
-        # connection down with it
+        # The reader owns the notify subscription, so it goes first: the
+        # subscription has to come off while the link is still up, or the next
+        # connect() subscribes a second time, which some backends
+        # (bleak-esphome) refuse for good. Neither reader nor writer closes a
+        # caller-supplied client, hence the explicit client.disconnect() below.
         for target in (reader, writer):
             if target is None:
                 continue
@@ -524,7 +521,8 @@ class PollingCoordinator(DataUpdateCoordinator):
 
         connection_lock is held for the whole operation so an offline retry
         attempt or an unload cannot drop the shared client while a write is
-        in flight. The wait is bounded by the writer timeout.
+        in flight. The wait is bounded by the writer timeout, plus one reader
+        timeout when the encryption handshake still needs finishing.
         """
         async with self.connection_lock:
             writer = await self._async_get_writer()
@@ -673,8 +671,8 @@ class PollingCoordinator(DataUpdateCoordinator):
 
         A pack that fails to answer leaves its slot out of pack_slots, so a
         short walk is a flaky read rather than a pack that was removed. The
-        station's own pack count is read every cycle, which is what makes the
-        walk checkable.
+        station's own pack count is reported every cycle (it is only read
+        once per connection), which is what makes the walk checkable.
         """
         pack_num = data.get(FieldName.PACK_NUM.value)
         slots = data.get(FieldName.PACK_SLOTS.value)
@@ -817,8 +815,8 @@ class PollingCoordinator(DataUpdateCoordinator):
                 # at its previous value for this cycle. Nothing outside
                 # _note_packs reads it: it exists only to notice a count
                 # change and pull the next walk forward, and _pack_due_at is
-                # already set to now here, which is more urgent than that
-                # change detection could have made it. The walk accepted after
+                # already set to now here, so the next cycle walks either way.
+                # The walk accepted after
                 # PACK_WALK_RETRIES refreshes _pack_num unconditionally, so the
                 # value is stale for one cycle at most and no entity's
                 # exposure or availability depends on it.
