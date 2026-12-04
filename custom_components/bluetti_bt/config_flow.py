@@ -44,6 +44,11 @@ KNOWN_DEVICE_TYPES: dict[str, bool] = {
     # The Elite 200 V2 is keyed the way it reports itself, spaces included,
     # because that is the string in its type register and in its advertisement.
     "Elite 200 V2": True,
+    "FP": True,
+    # The Handsfree keys keep the space that the device table and the
+    # advertisement both use.
+    "Handsfree 1": True,
+    "Handsfree 2": True,
 }
 
 
