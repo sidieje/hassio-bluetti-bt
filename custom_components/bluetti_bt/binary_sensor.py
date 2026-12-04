@@ -1,4 +1,4 @@
-"""Bluetti BT sensors."""
+"""Bluetti BT binary sensors."""
 
 from __future__ import annotations
 import logging
@@ -46,11 +46,9 @@ async def async_setup_entry(
         logger.error("No coordinator found")
         return None
 
-    # Generate device info
     logger.info("Creating binary_sensors for device with address %s", config.address)
     device_info = dev_info(entry)
 
-    # Add sensors
     bluetti_device = build_bluetti_device(config.dev_type, config.name)
 
     sensors_to_add = []
@@ -59,8 +57,7 @@ async def async_setup_entry(
     if config.use_encryption:
         # Every switch also gets a read-only mirror here, but a one-way switch
         # has nothing to mirror: it parses as off whatever the register holds,
-        # so the mirror would be a permanently-off twin of the Shutdown button
-        # that claims the same unique_id and gets dropped by the registry.
+        # so the mirror would be a permanently-off twin of the Shutdown button.
         bool_fields = bool_fields + [
             field
             for field in bluetti_device.get_switch_fields()
@@ -68,9 +65,8 @@ async def async_setup_entry(
         ]
 
     for field in bool_fields:
-        # On encrypted stations every switch also gets a read-only binary
-        # sensor next to the real switch entity, so those mirrors are filed
-        # under Diagnostic instead of cluttering the main list.
+        # The mirrors are read-only, so they go under Diagnostic, not the
+        # main list.
         if config.use_encryption and isinstance(field, SwitchField):
             category = EntityCategory.DIAGNOSTIC
         else:
