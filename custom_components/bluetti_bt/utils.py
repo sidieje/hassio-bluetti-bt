@@ -73,8 +73,9 @@ def unique_id_logable(unique_id: str) -> str:
 
     Keeps the first six characters before the first underscore, replaces the
     rest of that part with Xs, and leaves the text after the underscore alone.
-    get_unique_id turns spaces into underscores, so that underscore is not the
-    device/field boundary and a serial usually lands on the unmasked side.
+    The entry title is stored with spaces stripped, so the device type and
+    serial run together and the first underscore is the device/field boundary;
+    the serial is therefore always on the masked side.
     partition() keeps an id with no separator masking instead of failing to
     unpack.
     """
