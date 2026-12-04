@@ -58,8 +58,10 @@ class TestBTNames(unittest.TestCase):
         for name in self.device_names:
             # A station advertises its type followed by its serial number, and a
             # matcher needs three literal characters before its wildcard, so a
-            # two letter type like the FridgePower's "FP" is covered by FP0*
-            # through FP9* rather than by a single FP* entry.
+            # two letter type like the FridgePower's "FP" cannot use a single
+            # FP* entry. Observed FridgePower serials start with 2, so the
+            # single FP2* entry covers them; another leading digit is not
+            # discovered, and the manual pick only rescues discovered devices.
             advertised = [f"{name}{digit}000000000000" for digit in "0123456789"]
 
             found = [
