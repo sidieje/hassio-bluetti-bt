@@ -47,11 +47,9 @@ async def async_setup_entry(
         logger.error("No coordinator found")
         return None
 
-    # Generate device info
     logger.info("Creating sensors for device with address %s", config.address)
     device_info = dev_info(entry)
 
-    # Add sensors
     bluetti_device = build_bluetti_device(config.dev_type, config.name)
 
     sensors_to_add = []
@@ -60,8 +58,9 @@ async def async_setup_entry(
     ]
 
     if config.use_encryption:
-        # Encrypted stations also report each select register as a plain
-        # reading, which shows up next to the real select entity.
+        # Read-only duplicates of the control registers, kept only for
+        # encrypted stations, which had no switch or select entities when
+        # these were added.
         sensor_fields += [
             (field, True) for field in bluetti_device.get_select_fields()
         ]
@@ -88,12 +87,9 @@ async def async_setup_entry(
         )
 
         # Unit, device class and state class are three independent properties of
-        # a Home Assistant sensor, so all three are passed through whatever the
-        # lookup tables returned. Branching on the unit used to drop the other
-        # two along with it, which no current field relies on but which would
-        # silently discard the metadata of a future unitless reading that is
-        # still classifiable. The pack entities below have always passed all
-        # three unconditionally.
+        # a Home Assistant sensor. Branching on the unit used to drop the other
+        # two with it, which would silently discard the metadata of a unitless
+        # but still classifiable reading.
         sensors_to_add.append(
             BluettiSensor(
                 coordinator,
@@ -145,8 +141,6 @@ async def async_setup_entry(
                 state_class=state_class,
                 category=category,
                 pack_num=num,
-                # A slot the station reports as empty gets its entities
-                # registered disabled rather than shown as unavailable.
                 registry_enabled=pack_slots is None or num in pack_slots,
                 logger=logger,
             )
@@ -322,11 +316,8 @@ class BluettiSensor(CoordinatorEntity, SensorEntity):
 
         self._set_available()
 
-        # Different for enum and numeric
         if isinstance(response_data, Enum):
-            # Enum
             self._attr_native_value = response_data.name
         else:
-            # Numeric
             self._attr_native_value = response_data
         self.async_write_ha_state()
