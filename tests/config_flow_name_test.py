@@ -43,6 +43,9 @@ class TestIdentifyFromBtName(unittest.TestCase):
             ("EL30V21234567890123", "EL30V2", True),
             ("EL3001234567890123", "EL300", True),
             ("CHARGER2123456789012", "CHARGER2", True),
+            ("FP2123456789012", "FP", True),
+            ("Handsfree 112345678", "Handsfree 1", True),
+            ("Handsfree 212345678", "Handsfree 2", True),
         ]
 
         for advertised, dev_type, use_encryption in cases:
@@ -83,7 +86,7 @@ class TestIdentifyFromBtName(unittest.TestCase):
         self.assertEqual(type(build_device(entry_name)).__name__, "EL200V2")
 
     def test_handsfree_name_is_still_buildable(self):
-        """The shortcut skips Handsfree, but its stored name still builds.
+        """The identified Handsfree name still builds once stored.
 
         A Handsfree keeps its space in the device table, so the entry name
         closes it to H1<serial>. The library aliases that spelling from
@@ -118,7 +121,6 @@ class TestIdentifyFromBtName(unittest.TestCase):
             "EL10",  # no serial number to take with it
             "el102543110143137",
             "EL10V312345678",
-            "Handsfree 112345678",  # keeps its space in the device table
             "",
             None,
         ]:
@@ -217,6 +219,26 @@ class TestDiscoveryShortcut(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(manufacturer_data.dev_type, "CHARGER2")
         self.assertTrue(manufacturer_data.use_encryption)
         self.assertEqual(flow._discovery_info.name, "CHARGER22551114213971")
+
+    async def test_handsfree_name_skips_the_probe(self):
+        """The Handsfree advertisement is identified with its space kept."""
+        flow = self.make_flow()
+        discovery = self.make_discovery("Handsfree 112345678")
+
+        with patch(
+            "custom_components.bluetti_bt.config_flow.recognize_device"
+        ) as recognize:
+            result = await flow.async_step_bluetooth(discovery)
+
+        recognize.assert_not_called()
+        self.assertEqual(result, "created")
+
+        manufacturer_data = ManufacturerData.from_dict(
+            flow._discovery_info.manufacturer_data
+        )
+        self.assertEqual(manufacturer_data.dev_type, "Handsfree 1")
+        self.assertTrue(manufacturer_data.use_encryption)
+        self.assertEqual(flow._discovery_info.name, "Handsfree 112345678")
 
     async def test_unrecognised_name_still_probes(self):
         flow = self.make_flow()
