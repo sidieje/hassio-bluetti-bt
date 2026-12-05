@@ -13,7 +13,7 @@ homeassistant==2026.2.3
 # branch head, so what CI builds cannot change underneath us, but it is still
 # interim and should go back to a release tag as soon as the library cuts one
 # containing the work on that branch. Bump both pins together.
-bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@09bbb0513e2fe29f78a2259c115370f1513b1a96
+bluetti-bt-lib @ git+https://github.com/sidieje/bluetti-bt-lib.git@5fae1f9774f68f016c8c6ed4f064f2ea15f6a33b
 
 # Dependencies that Home Assistant loads at runtime instead of declaring in its
 # wheel metadata, so a clean `pip install homeassistant` does not pull them in.
