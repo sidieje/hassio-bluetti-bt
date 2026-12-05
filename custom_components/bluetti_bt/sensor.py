@@ -191,7 +191,7 @@ class BluettiSensor(CoordinatorEntity, SensorEntity):
         # Pack entities used to sit on their own device, whose name carried
         # the pack label. Keeping that label in the unique id lets existing
         # entities survive the move onto the main device.
-        base_name = device_info.get("name")
+        base_name = device_info.name
         if pack_num is not None:
             base_name = f"{base_name} Battery Pack {pack_num}"
 

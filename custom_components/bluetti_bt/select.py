@@ -94,7 +94,7 @@ class BluettiSelect(CoordinatorEntity, SelectEntity):
         self.coordinator = coordinator
         self._logger = logger
 
-        e_name = f"{device_info.get('name')} {field.name}"
+        e_name = f"{device_info.name} {field.name}"
         # Reads and writes both go through the coordinator, which owns the
         # device, so this is kept only for the shared writable signature.
         self._bluetti_device = bluetti_device

@@ -107,7 +107,7 @@ class BluettiBinarySensor(CoordinatorEntity, BinarySensorEntity):
         self.coordinator = coordinator
         self._logger = logger
 
-        e_name = f"{device_info.get('name')} {response_key}"
+        e_name = f"{device_info.name} {response_key}"
         # Field register address; never read, since nothing here logs it. The
         # writable platforms' `address` is a different thing: the MAC.
         self._address = address
