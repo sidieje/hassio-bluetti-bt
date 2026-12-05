@@ -59,7 +59,7 @@ async def async_setup_entry(
     buttons_to_add = []
     # A one-way switch arrives with the switch fields, because that is what it
     # is: a control the station cannot be talked back out of. The switch
-    # platform hands those over here rather than building a toggle out of them.
+    # platform skips those, so this platform builds a single press out of them.
     for field in bluetti_device.get_switch_fields():
         if not isinstance(field, OneWaySwitchField):
             continue
