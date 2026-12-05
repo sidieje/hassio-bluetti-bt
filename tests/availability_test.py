@@ -7,8 +7,9 @@ rather than a counter the entity keeps itself, because an entity counting its
 own notifications stops counting at the first failure.
 
 The platform classes are driven through their own unbound methods, so a
-divergence in any one of them fails here. That happened once already: the
-threshold was written out five times in five files and four of them drifted.
+divergence in any one of them fails here. That happened once already: four
+platforms initialised the unavailable counter to the threshold while the sensor
+started at zero, so only the sensor debounced.
 """
 import inspect
 import logging
@@ -196,8 +197,8 @@ class TestSharedThreshold(unittest.TestCase):
     def test_the_platforms_all_read_the_constant(self):
         """No platform may write the number out again.
 
-        The threshold used to be a literal five in ten places, five initialisers
-        and five comparisons, and four of the comparisons had drifted apart.
+        The counter's start value used to be a literal five in four platforms
+        while the sensor started at zero, so those four skipped the debounce.
         """
         for name, platform in PLATFORMS:
             with self.subTest(platform=name):
