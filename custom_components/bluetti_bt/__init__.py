@@ -217,6 +217,17 @@ def device_info(entry: ConfigEntry):
     )
 
 
+def device_name(device_info: DeviceInfo) -> str:
+    """Read a device's name out of a DeviceInfo across HA versions.
+
+    DeviceInfo is a TypedDict on the pinned HA and a dataclass on newer
+    releases: ``.get()`` is deprecated on the dataclass and ``.name`` is
+    missing on the dict, so branch on the runtime type to stay warning-free
+    on both while producing the same string.
+    """
+    return device_info["name"] if isinstance(device_info, dict) else device_info.name
+
+
 def get_unique_id(name: str, sensor_type: str | None = None):
     """Generate an unique id."""
     res = re.sub("[^A-Za-z0-9]+", "_", name).lower()

@@ -15,7 +15,7 @@ from bluetti_bt_lib import FieldName
 from bluetti_bt_lib.fields import OneWaySwitchField, SwitchField
 
 from .types import FullDeviceConfig, get_category
-from . import device_info as dev_info, get_unique_id
+from . import device_info as dev_info, device_name, get_unique_id
 from .const import DATA_COORDINATOR, DOMAIN, UNAVAILABLE_AFTER_FAILED_CYCLES
 from .coordinator import PollingCoordinator
 from .utils import (
@@ -107,7 +107,7 @@ class BluettiBinarySensor(CoordinatorEntity, BinarySensorEntity):
         self.coordinator = coordinator
         self._logger = logger
 
-        e_name = f"{device_info.name} {response_key}"
+        e_name = f"{device_name(device_info)} {response_key}"
         # Field register address; never read, since nothing here logs it. The
         # writable platforms' `address` is a different thing: the MAC.
         self._address = address
