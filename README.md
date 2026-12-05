@@ -19,8 +19,8 @@ This fork focuses on improving connection reliability, polling efficiency, write
 - **Persistent BLE connections:** Reading and writing share persistent connections, reducing repeated connections and encryption handshakes.
 - **Verified writes:** All controls are checked against the device's reported state, improving reliability and the accuracy of Home Assistant entity states.
 - **Write locking:** Prevents duplicate writes while verification is in progress.
-- **Optimised register polling:** Adjacent registers are read in blocks, while static registers such as device name, serial number and Wi-Fi information are read only once during initialisation. This reduces polling times and Bluetooth adapter load.
-- **Automatic device recognition:** Many known devices are recognised automatically, reducing the need for repeated discovery and encryption checks. A station that nothing recognises is not refused: the integration asks for its model and whether it uses bluetooth encryption, and either answer can be corrected later through the Configure dialog.
+- **Optimised register polling:** Adjacent registers are read in blocks, while static registers such as serial number, Wi-Fi name, firmware versions and device type are read once per connection and served from cache afterwards. This reduces polling times and Bluetooth adapter load.
+- **Automatic device recognition:** Many known devices are recognised automatically, reducing the need for repeated discovery and encryption checks. A station that nothing recognises is not refused: the integration asks for its model and whether it uses bluetooth encryption; the encryption answer can be corrected later through the Configure dialog.
 - **Improved connection recovery:** Failed connections are cleaned up, notification subscriptions are retried, and connection locking prevents retries or integration unloads from interrupting active writes.
 - **More reliable state updates:** Controlled retry intervals, repeated read-back verification and quieter logging improve reliability, particularly during outages and when stations are slow to reflect changes.
 
@@ -30,7 +30,7 @@ For **unencrypted devices**, existing controls are retained, with additional con
 
 ### Write verification and state handling
 
-Every control write is verified by reading back the device state over a verification window, rather than relying on a single delayed read. The first read-back occurs one second after the write, followed by additional reads every half-second until three and a half seconds have elapsed.
+Every control write is verified by reading back the device state over a verification window, rather than relying on a single delayed read. The first read-back occurs one second after the write, followed by additional reads every half-second until four seconds have elapsed.
 
 This is particularly useful for stations such as the AC300, which can take longer to reflect a change. Later read-backs can confirm a write that an earlier read would miss, and the Home Assistant entity updates as soon as the change is confirmed.
 
