@@ -6,11 +6,9 @@ MANUFACTURER = "Bluetti"
 DATA_COORDINATOR = "coordinator"
 
 # How many consecutive failed poll cycles an entity waits before it goes
-# unavailable. There is one value for all six platforms because it used to be
-# a literal 5 written down ten times: five initialisers and five comparisons,
-# and four of the initialisers drifted to 5 instead of 0, so only sensors
-# actually debounced while the other platforms went unavailable on the first
-# failed cycle.
+# unavailable. Four platforms once initialised _unavailable_counter to 5 while
+# sensor used 0, so one failed cycle at startup dropped the former but not the
+# latter. All six now start at 0 and compare against this shared constant.
 #
 # The window is deliberately counted in cycles rather than in seconds, so the
 # detection latency is 5 x polling_interval: about 100s at the 20s default and
@@ -19,9 +17,11 @@ DATA_COORDINATOR = "coordinator"
 # because Home Assistant only keeps last_update_success_time on
 # TimestampDataUpdateCoordinator, which this integration does not use.
 #
-# The counter is cleared by _set_available() on any successful cycle, so a
-# station that answers one poll in five is never marked unavailable. That blind
-# spot is the anti-flap tradeoff rather than a bug: an intermittent station
-# would otherwise flicker its entities every other cycle. Lower this constant
-# for all platforms if the latency is what matters more than the flapping.
+# Both counters behind this threshold reset on any successful cycle: the
+# coordinator's consecutive_failures in _async_poll, and each entity's own
+# _unavailable_counter in _set_available. A station that answers one poll in
+# five is therefore never marked unavailable. That is the anti-flap tradeoff
+# rather than a bug: an intermittent station would otherwise flicker its
+# entities every other cycle. Lower this constant if latency matters more than
+# flapping.
 UNAVAILABLE_AFTER_FAILED_CYCLES = 5
