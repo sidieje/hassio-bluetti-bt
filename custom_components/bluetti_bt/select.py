@@ -1,4 +1,4 @@
-"""Bluetti BT switches."""
+"""Bluetti BT selects."""
 
 from __future__ import annotations
 import logging
@@ -53,7 +53,7 @@ async def async_setup_entry(
     logger.info("Creating selects for device with address %s", config.address)
     device_info = dev_info(entry)
 
-    # Add switches
+    # Add selects
     bluetti_device = build_bluetti_device(config.dev_type, config.name)
 
     switches_to_add = []
@@ -77,7 +77,7 @@ async def async_setup_entry(
 
 
 class BluettiSelect(CoordinatorEntity, SelectEntity):
-    """Bluetti universal switch."""
+    """Bluetti universal select."""
 
     def __init__(
         self,
