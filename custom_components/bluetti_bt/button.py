@@ -18,7 +18,7 @@ from bluetti_bt_lib import BluettiDevice, FieldName
 from bluetti_bt_lib.fields import OneWaySwitchField
 
 from .types import FullDeviceConfig, get_category
-from . import device_info as dev_info, get_unique_id
+from . import device_info as dev_info, device_name, get_unique_id
 from .const import DATA_COORDINATOR, DOMAIN, UNAVAILABLE_AFTER_FAILED_CYCLES
 from .coordinator import PollingCoordinator
 from .utils import (
@@ -97,7 +97,7 @@ class BluettiButton(CoordinatorEntity, ButtonEntity):
         self.coordinator = coordinator
         self._logger = logger
 
-        e_name = f"{device_info.get('name')} {field.name}"
+        e_name = f"{device_name(device_info)} {field.name}"
         # Reads and writes both go through the coordinator, which owns the
         # device, so this is kept only for the shared writable signature.
         self._bluetti_device = bluetti_device

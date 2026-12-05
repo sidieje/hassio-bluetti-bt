@@ -14,7 +14,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from bluetti_bt_lib import FieldName, get_unit
 from bluetti_bt_lib.fields import NumberField
 
-from . import device_info as dev_info, get_unique_id, FullDeviceConfig
+from . import device_info as dev_info, device_name, get_unique_id, FullDeviceConfig
 from .const import DATA_COORDINATOR, DOMAIN, UNAVAILABLE_AFTER_FAILED_CYCLES
 from .coordinator import PollingCoordinator
 from .pack_slots import apply_pack_visibility, occupied_slots, watch_pack_slots
@@ -185,7 +185,7 @@ class BluettiSensor(CoordinatorEntity, SensorEntity):
         # Pack entities used to sit on their own device, whose name carried
         # the pack label. Keeping that label in the unique id lets existing
         # entities survive the move onto the main device.
-        base_name = device_info.get("name")
+        base_name = device_name(device_info)
         if pack_num is not None:
             base_name = f"{base_name} Battery Pack {pack_num}"
 
