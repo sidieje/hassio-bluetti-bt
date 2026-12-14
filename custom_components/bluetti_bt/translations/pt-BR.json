@@ -82,6 +82,10 @@
       "charging_voltage": { "name": "Tensão de carregamento" },
 
       "total_battery_percent": { "name": "Carga da bateria (SOC)" },
+      "battery_temperature": { "name": "Temperatura da bateria" },
+      "battery_voltage": { "name": "Tensão da bateria" },
+      "battery_current": { "name": "Corrente da bateria" },
+      "battery_power": { "name": "Potência da bateria" },
 
       "dc_input_current": { "name": "Corrente de entrada CC" },
       "dc_input_power": { "name": "Potência de entrada CC" },

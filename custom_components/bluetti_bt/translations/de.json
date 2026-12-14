@@ -142,6 +142,18 @@
       "total_battery_percent": {
         "name": "Batterie Ladestand"
       },
+      "battery_temperature": {
+        "name": "Batterietemperatur"
+      },
+      "battery_voltage": {
+        "name": "Batteriespannung"
+      },
+      "battery_current": {
+        "name": "Batteriestrom"
+      },
+      "battery_power": {
+        "name": "Batterieleistung"
+      },
       "soc_range_end": {
         "name": "SOC hoch"
       },

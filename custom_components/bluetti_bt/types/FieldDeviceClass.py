@@ -28,6 +28,10 @@ FIELD_DEVICE_CLASS: Dict[FieldName, SensorDeviceClass] = {
     FieldName.B_ALT_CURRENT: SensorDeviceClass.CURRENT,
     FieldName.B_ALT_IO_POWER: SensorDeviceClass.POWER,
     FieldName.BATTERY_SOC: SensorDeviceClass.BATTERY,
+    FieldName.BATTERY_TEMPERATURE: SensorDeviceClass.TEMPERATURE,
+    FieldName.BATTERY_VOLTAGE: SensorDeviceClass.VOLTAGE,
+    FieldName.BATTERY_CURRENT: SensorDeviceClass.CURRENT,
+    FieldName.BATTERY_POWER: SensorDeviceClass.POWER,
     # The Charger 2 reports the two charging settings the app writes. They are
     # given a device class so they render as volts and watts, but no state
     # class -- see FieldStateClass.
